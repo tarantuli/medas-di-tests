@@ -2,13 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Medas\Placeholder;
+namespace Medas\ObjectInstantiatorTest\MockUps;
 
 use Medas\Core\{AsSingleton, BasePackage};
 
-class PlaceholderPackage extends BasePackage
+class MockUpPackage extends BasePackage
 {
     use AsSingleton;
+
+    public function isTestPackage(): bool
+    {
+        return true;
+    }
 
     public function dependencies(): array
     {

@@ -1,8 +1,9 @@
 {
-  "name": "morphp/medas-placeholder",
-  "description": "Medas placeholder",
+  "name": "morphp/medas-di-tests",
+  "description": "Medas dependency injection tests: the service manager and the object instantiator tested together",
   "keywords": [
-    "placeholder"
+    "services",
+    "tests"
   ],
   "authors": [
     {
@@ -11,23 +12,34 @@
     }
   ],
   "type": "library",
+  "_comment": "Never required by medas-service-manager or medas-object-instantiator: that would bring back the circular require-dev this package exists to remove. The path repositories test the working copies together; the alias lets medas-core's dev branch satisfy the packages' ^5 constraint.",
+  "repositories": [
+    {
+      "type": "path",
+      "url": "../core"
+    },
+    {
+      "type": "path",
+      "url": "../object-instantiator"
+    },
+    {
+      "type": "path",
+      "url": "../service-manager"
+    }
+  ],
   "require": {
-    "morphp/medas-core": "^4",
     "php": "^8.4"
   },
   "require-dev": {
-    "morphp/medas-object-instantiator": "^4",
-    "morphp/medas-service-manager": "^4",
+    "morphp/medas-core": "dev-dev as 5.0.0",
+    "morphp/medas-object-instantiator": "dev-dev",
+    "morphp/medas-service-manager": "dev-dev",
     "phpunit/phpunit": "^10"
-  },
-  "autoload": {
-    "psr-4": {
-      "Medas\\Placeholder\\": "src/"
-    }
   },
   "autoload-dev": {
     "psr-4": {
-      "Medas\\PlaceholderTest\\": "tests/"
+      "Medas\\ObjectInstantiatorTest\\": "tests/ObjectInstantiator/",
+      "Medas\\ServiceManagerTest\\": "tests/ServiceManager/"
     }
   }
 }
